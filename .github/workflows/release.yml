@@ -1,9 +1,16 @@
 name: Release
 
+# Tag patterns:
+#   vX.Y.Z                     -> multi-arch (amd64 + arm64) images
+#   vX.Y.Z-(alpha|beta|rc).N   -> amd64-only images
+
 on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-alpha.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+'
 
 permissions:
   contents: write
@@ -12,7 +19,19 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve release type
+        id: release_type
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[0-9]+$ ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          prerelease: ${{ steps.release_type.outputs.prerelease == 'true' }}
