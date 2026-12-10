@@ -529,6 +529,8 @@ SUPPORTED_EXTENSIONS = set(
         '.ogg',
         '.png',
         '.svg',
+        '.tif',
+        '.tiff',
         '.tsv',
         '.txt',
         '.wav',

@@ -21,6 +21,7 @@ from rest_framework.exceptions import ValidationError
 from urllib.parse import parse_qs
 
 from .models import FileUpload
+from .tiff_transcode import transcode_tiff_file_upload
 
 logger = logging.getLogger(__name__)
 csv.field_size_limit(131072 * 10)
@@ -82,6 +83,7 @@ def create_file_upload(user, project, file):
             instance.file.write(clean_xml.encode())
             instance.file.truncate()
     instance.save()
+    transcode_tiff_file_upload(instance)
     return instance
 
 
