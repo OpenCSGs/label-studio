@@ -70,6 +70,7 @@ def _rescale_int_to_uint8(image):
     clamping would render it almost black, so stretch min/max to 0-255.
     """
     import numpy as np
+    from PIL import Image
 
     array = np.asarray(image).astype(np.float32)
     low = float(array.min())
