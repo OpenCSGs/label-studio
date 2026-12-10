@@ -20,7 +20,7 @@ from rest_framework.exceptions import ValidationError
 
 logger = logging.getLogger(__name__)
 
-IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.gif', '.webp', '.tiff'}
+IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.gif', '.webp', '.tif', '.tiff'}
 AUDIO_EXTENSIONS = {'.wav', '.mp3', '.flac', '.m4a', '.ogg', '.aac'}
 VIDEO_EXTENSIONS = {'.mp4', '.avi', '.mov', '.mkv', '.webm'}
 MEDIA_EXTENSIONS = IMAGE_EXTENSIONS | AUDIO_EXTENSIONS | VIDEO_EXTENSIONS
@@ -493,11 +493,7 @@ class FileUpload(models.Model):
             # Skip hidden files and unsupported formats when expecting files as tasks list
             base_name = os.path.basename(file_upload.file.name)
             if files_as_tasks_list:
-                media_asset = file_format and file_format.lower() in (
-                    '.jpg', '.jpeg', '.png', '.bmp', '.gif', '.webp', '.tiff',
-                    '.wav', '.mp3', '.flac', '.m4a', '.ogg', '.aac',
-                    '.mp4', '.avi', '.mov', '.mkv', '.webm'
-                )
+                media_asset = file_format and file_format.lower() in MEDIA_EXTENSIONS
                 # HTML/XML are imported as a single hypertext asset (one file -> one task)
                 hypertext_asset = file_format and file_format.lower() in ('.html', '.htm', '.xml')
                 is_supported = (
@@ -512,11 +508,7 @@ class FileUpload(models.Model):
             # If project has multiple data keys, skip any non-structured file types except media assets
             if not project.one_object_in_label_config:
                 structured = file_format in ('.csv', '.tsv', '.txt', '.json')
-                media_asset = file_format and file_format.lower() in (
-                    '.jpg', '.jpeg', '.png', '.bmp', '.gif', '.webp', '.tiff',
-                    '.wav', '.mp3', '.flac', '.m4a', '.ogg', '.aac',
-                    '.mp4', '.avi', '.mov', '.mkv', '.webm'
-                )
+                media_asset = file_format and file_format.lower() in MEDIA_EXTENSIONS
                 if not (structured or media_asset):
                     logger.warning(
                         'Skipping non-structured file for multi-key project during import: %s',
