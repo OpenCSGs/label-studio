@@ -1,8 +1,10 @@
 import { format, isMatch, isValid } from "date-fns";
+import { zhCN } from "date-fns/locale";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { default as DP } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { cn } from "../../../utils/bem";
+import { useIsAppChinese } from "../../../utils/dateFnsLocale";
 import { isDefined } from "../../../utils/utils";
 import { Dropdown } from "@humansignal/ui";
 import Input from "../Input/Input";
@@ -18,6 +20,7 @@ export const DatePicker = ({
   timeFormat = "HH:mm",
   onChange,
 }) => {
+  const isChinese = useIsAppChinese();
   const finalFormat = showTime ? `${dateFormat} ${timeFormat}` : dateFormat;
 
   /**@type {import("react").RefObject<DP>} */
@@ -114,6 +117,7 @@ export const DatePicker = ({
               monthsShown={2}
               selectsRange={selectRange}
               showTimeSelect={showTime}
+              locale={isChinese ? zhCN : undefined}
               inline
             />
           </div>

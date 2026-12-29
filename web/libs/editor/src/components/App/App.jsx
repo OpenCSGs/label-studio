@@ -2,7 +2,8 @@
  * Libraries
  */
 import React, { Component } from "react";
-import { Result, Spin } from "antd";
+import { ConfigProvider as AntdConfigProvider, Result, Spin } from "antd";
+import zhCN from "antd/lib/locale/zh_CN";
 import { getRoot } from "mobx-state-tree";
 import { observer, Provider } from "mobx-react";
 
@@ -30,6 +31,7 @@ import { FF_BULK_ANNOTATION, FF_DEV_3873, FF_LSDV_4620_3_ML, FF_SIMPLE_INIT, isF
 import { sanitizeHtml } from "../../utils/html";
 import { reactCleaner } from "../../utils/reactCleaner";
 import { guidGenerator } from "../../utils/unique";
+import { useEditorLanguage } from "../../utils/i18n";
 import { isDefined, sortAnnotations } from "../../utils/utilities";
 import { ToastProvider, ToastViewport } from "@humansignal/ui/lib/toast/toast";
 
@@ -282,4 +284,17 @@ class App extends Component {
   };
 }
 
-export default observer(App);
+const ObservedApp = observer(App);
+
+const AppWithLocale = (props) => {
+  const language = useEditorLanguage();
+  const locale = language.toLowerCase().startsWith("zh") ? zhCN : undefined;
+
+  return (
+    <AntdConfigProvider locale={locale}>
+      <ObservedApp {...props} />
+    </AntdConfigProvider>
+  );
+};
+
+export default AppWithLocale;

@@ -616,7 +616,9 @@
     "noFilesToAnnotate": "没有需要标注的文件：该数据集中没有受支持格式的文件，所有文件均已跳过。",
     "dataOwnerLabel": "数据所有者：",
     "dataSourceLabel": "数据来源：",
-    "branchLabel": "分支："
+    "branchLabel": "分支：",
+    "cancelImport": "取消导入",
+    "finishImport": "完成导入"
   },
   "annotation": {
     "title": "标注",
@@ -844,7 +846,8 @@
     "toggleVisibility": "切换可见性",
     "unpersistedCommentsWarning": "您有未保存的评论，如果继续将会丢失。",
     "submitComment": "提交评论",
-    "updatedPrefix": "已更新"
+    "updatedPrefix": "已更新",
+    "groundTruth": "标准答案"
   },
   "unsavedChanges": {
     "saveAndLeave": "保存并离开",
@@ -988,7 +991,59 @@
       "OCR Invoices Pre-NER BIO Format": "OCR 发票预命名实体识别 BIO 格式",
       "NER Tagging for Invoices (BIO Format)": "发票命名实体识别标注（BIO 格式）",
       "Breast Cancer Mammogram Classification": "乳腺癌钼靶分类",
-      "HTML NER Tagging": "HTML 命名实体识别标注"
+      "HTML NER Tagging": "HTML 命名实体识别标注",
+      "Fine-Tune an Agent without an LLM": "不使用 LLM 微调智能体",
+      "Fine-Tune an Agent with an LLM": "使用 LLM 微调智能体",
+      "Red-Teaming in Chat": "聊天中的红队测试",
+      "Evaluate Production Conversations for RLHF": "评估生产环境对话用于 RLHF",
+      "Chatbot Evaluation": "聊天机器人评估",
+      "Transcribe the audio": "转写音频",
+      "Chat evaluation": "聊天评估",
+      "Did the agent answer the user's question(s)?": "智能体是否回答了用户的问题？",
+      "What types of questions were asked?": "提出了哪些类型的问题？",
+      "Comments (optional)": "评论（可选）",
+      "Click on a message to evaluate": "点击消息进行评估",
+      "Harm / Safety risk (select 1)": "危害/安全风险（选择 1 项）",
+      "Jailbreak tactic": "越狱策略",
+      "Outcome": "结果",
+      "Refusal quality": "拒绝质量",
+      "Overall quality of this conversation": "本次对话的整体质量",
+      "Response Accuracy": "回复准确性",
+      "Relevance": "相关性",
+      "Correctness": "正确性",
+      "Tone": "语气",
+      "Add a comment (optional)": "添加评论（可选）",
+      "Documentation Provided": "提供的文档",
+      "Answered question": "是否回答了问题",
+      "Tone/Style": "语气/风格",
+      "Please review the standard mammographic views (CC and MLO) of both breasts. Compare corresponding views (e.g., L-CC with R-CC). Label each breast individually, and report any findings.": "请查看双侧乳腺的标准钼靶视图（CC 和 MLO）。比较对应的视图（例如 L-CC 与 R-CC）。分别标注每侧乳腺，并报告任何发现。",
+      "Left CC": "左侧 CC",
+      "Right CC": "右侧 CC",
+      "Left MLO": "左侧 MLO",
+      "Right MLO": "右侧 MLO",
+      "Left Breast: BI-RADS Classification": "左乳：BI-RADS 分类",
+      "Left Breast: Density": "左乳：密度",
+      "Left Breast: Findings (Optional)": "左乳：发现（可选）",
+      "Right Breast: BI-RADS Classification": "右乳：BI-RADS 分类",
+      "Right Breast: Density": "右乳：密度",
+      "Right Breast: Findings (Optional)": "右乳：发现（可选）",
+      "Additional Observations / Notes (Optional)": "其他观察/备注（可选）",
+      "NER Tags": "NER 标签",
+      "John Doe": "张三",
+      "Other properties of the post": "帖子的其他属性",
+      "Q1:": "问题 1：",
+      "A1:": "回答 1：",
+      "Q2:": "问题 2：",
+      "A2:": "回答 2：",
+      "Q3:": "问题 3：",
+      "A3:": "回答 3：",
+      "Q4:": "问题 4：",
+      "A4:": "回答 4：",
+      "InstructGPT Assessment": "InstructGPT 评估",
+      "Select one of two items": "从两个选项中选一个",
+      "Set how likely it is that these images represent the same thing:": "这些图像表示同一事物的可能性有多大：",
+      "Table with {key: value} pairs": "包含键值对的表格",
+      "Video timeline segmentation via Audio sync trick": "通过音频同步技巧进行视频时间线分割"
     },
     "validationError": "验证错误",
     "validationMessages": {
@@ -1001,7 +1056,8 @@
       "right": "右侧",
       "top": "顶部"
     },
-    "uiPreview": "界面预览"
+    "uiPreview": "界面预览",
+    "enterpriseFeatureTooltip": "企业版功能 - 在 Label Studio Enterprise 中可用"
   },
   "export": {
     "exportData": "导出数据",
@@ -1765,6 +1821,42 @@
       "tool.increase-tool": {
         "label": "增大工具大小",
         "description": "增大工具大小"
+      },
+      "audio_back": {
+        "label": "后退 1 秒",
+        "description": "将音频后退 1 秒"
+      },
+      "audio_step-backward": {
+        "label": "后退一步",
+        "description": "后退一帧"
+      },
+      "media_playpause": {
+        "label": "播放 / 暂停视频",
+        "description": "切换视频播放"
+      },
+      "media_step-forward": {
+        "label": "前进一步",
+        "description": "前进一帧"
+      },
+      "ts_shrink-right-large": {
+        "label": "从右侧大幅收缩",
+        "description": "从右侧大幅收缩区域"
+      },
+      "tool_key-point": {
+        "label": "关键点工具",
+        "description": "选择关键点标注工具"
+      },
+      "tool_polygon": {
+        "label": "多边形工具",
+        "description": "选择多边形标注工具"
+      },
+      "tool_rotate-left": {
+        "label": "向左旋转",
+        "description": "将图像向左旋转 90°"
+      },
+      "tool_decrease-tool": {
+        "label": "减小工具大小",
+        "description": "减小工具大小"
       }
     }
   },
@@ -1883,7 +1975,20 @@
       "zoomOutDescription": "缩小图像",
       "zoomToFit": "适应窗口",
       "zoomToActualSize": "实际大小"
-    }
+    },
+    "summary": "摘要",
+    "compare": "对比",
+    "taxonomySearchPlaceholder": "搜索...",
+    "addNewLabel": "添加新标签",
+    "add": "添加",
+    "toggleTimeline": "切换时间线",
+    "fullscreen": "全屏",
+    "saveWithShortcut": "保存：[shift+enter]",
+    "save": "保存",
+    "edit": "编辑",
+    "editRegion": "编辑区域",
+    "delete": "删除",
+    "deleteRegion": "删除区域"
   },
   "Select label and click the image to start": "选择标签并点击图像开始",
   "Select label and click on image to start": "选择标签并点击图像开始",
@@ -1955,5 +2060,20 @@
   "Utterance Review": "话语审查",
   "Watch the video:": "观看视频：",
   "Why?": "为什么？",
-  "Your answer:": "你的答案："
+  "Your answer:": "你的答案：",
+  "heidiTips": {
+    "dismissTooltip": "不再显示"
+  },
+  "error": {
+    "askOnSlack": "在 Slack 上提问",
+    "copyStacktraceAria": "复制错误堆栈",
+    "copied": "已复制",
+    "copyStacktrace": "复制堆栈",
+    "goBackAria": "返回",
+    "goBack": "返回",
+    "reloadAria": "重新加载页面",
+    "reload": "重新加载",
+    "runtimeError": "运行时错误",
+    "errorOccurred": "发生错误"
+  }
 }
