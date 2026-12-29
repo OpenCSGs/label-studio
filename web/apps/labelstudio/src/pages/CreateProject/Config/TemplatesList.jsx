@@ -43,7 +43,13 @@ const TemplatesInGroup = ({ templates, group, onSelectRecipe, isEdition }) => {
             key={recipe.title}
             onClick={() => !isDisabled && onSelectRecipe(recipe)}
             className={listClass.elem("template").mod({ disabled: isDisabled })}
-            title={isDisabled ? "Enterprise feature - Available in Label Studio Enterprise" : ""}
+            title={
+              isDisabled
+                ? t("labelingConfig.enterpriseFeatureTooltip", {
+                    defaultValue: "Enterprise feature - Available in Label Studio Enterprise",
+                  })
+                : ""
+            }
           >
             <img src={recipe.image} alt={""} />
             <div className="flex w-full relative">

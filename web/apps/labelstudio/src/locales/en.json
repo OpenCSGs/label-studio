@@ -616,7 +616,9 @@
     "noFilesToAnnotate": "No files to annotate: the dataset contains no files in a supported format. All files were skipped.",
     "dataOwnerLabel": "Data owner:",
     "dataSourceLabel": "Data source:",
-    "branchLabel": "Branch:"
+    "branchLabel": "Branch:",
+    "cancelImport": "Cancel import",
+    "finishImport": "Finish import"
   },
   "annotation": {
     "title": "Annotation",
@@ -844,7 +846,8 @@
     "toggleVisibility": "Toggle Visibility",
     "unpersistedCommentsWarning": "You have unpersisted comments which will be lost if continuing.",
     "submitComment": "Submit comment",
-    "updatedPrefix": "updated"
+    "updatedPrefix": "updated",
+    "groundTruth": "Ground-truth"
   },
   "unsavedChanges": {
     "saveAndLeave": "Save and Leave",
@@ -996,7 +999,8 @@
       "right": "right",
       "top": "top"
     },
-    "uiPreview": "UI Preview"
+    "uiPreview": "UI Preview",
+    "enterpriseFeatureTooltip": "Enterprise feature - Available in Label Studio Enterprise"
   },
   "export": {
     "exportData": "Export data",
@@ -1846,7 +1850,20 @@
       "zoomOutDescription": "Zoom out of the image",
       "zoomToFit": "Zoom to fit",
       "zoomToActualSize": "Zoom to actual size"
-    }
+    },
+    "summary": "Summary",
+    "compare": "Compare",
+    "taxonomySearchPlaceholder": "Search...",
+    "addNewLabel": "Add new label",
+    "add": "Add",
+    "toggleTimeline": "Toggle Timeline",
+    "fullscreen": "Fullscreen",
+    "saveWithShortcut": "Save: [shift+enter]",
+    "save": "Save",
+    "edit": "Edit",
+    "editRegion": "Edit Region",
+    "delete": "Delete",
+    "deleteRegion": "Delete Region"
   },
   "Select label and click the image to start": "Select label and click the image to start",
   "Select label and click on image to start": "Select label and click on image to start",
@@ -1918,5 +1935,20 @@
   "Utterance Review": "Utterance Review",
   "Watch the video:": "Watch the video:",
   "Why?": "Why?",
-  "Your answer:": "Your answer:"
+  "Your answer:": "Your answer:",
+  "heidiTips": {
+    "dismissTooltip": "Don't show"
+  },
+  "error": {
+    "askOnSlack": "Ask on Slack",
+    "copyStacktraceAria": "Copy error stacktrace",
+    "copied": "Copied",
+    "copyStacktrace": "Copy Stacktrace",
+    "goBackAria": "Go back",
+    "goBack": "Go Back",
+    "reloadAria": "Reload page",
+    "reload": "Reload",
+    "runtimeError": "Runtime error",
+    "errorOccurred": "Error occurred"
+  }
 }

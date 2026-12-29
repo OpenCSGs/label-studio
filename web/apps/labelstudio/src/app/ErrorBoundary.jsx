@@ -1,6 +1,8 @@
 import React, { Component } from "react";
+import { useTranslation } from "react-i18next";
 import { ErrorWrapper } from "../components/Error/Error";
 import { Modal } from "../components/Modal/ModalPopup";
+import i18n from "../config/i18n";
 import { captureException } from "../config/Sentry";
 import { isFF } from "../utils/feature-flags";
 import { IMPROVE_GLOBAL_ERROR_MESSAGES } from "../providers/ApiProvider";
@@ -67,7 +69,7 @@ export default class ErrorBoundary extends Component {
         <Modal onHide={() => location.reload()} style={{ width: "60vw" }} visible bare>
           <div style={{ padding: 40 }}>
             <ErrorWrapper
-              title="Runtime error"
+              title={i18n.t("error.runtimeError", { defaultValue: "Runtime error" })}
               message={error}
               stacktrace={stacktrace}
               onGoBack={goBack}
@@ -95,7 +97,10 @@ export default class ErrorBoundary extends Component {
 }
 
 export const ErrorUI = () => {
+  const { t } = useTranslation();
   const context = React.useContext(ErrorContext);
 
-  return context.hasError && <div className="error">Error occurred</div>;
+  return (
+    context.hasError && <div className="error">{t("error.errorOccurred", { defaultValue: "Error occurred" })}</div>
+  );
 };

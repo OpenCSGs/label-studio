@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import sanitizeHtml from "sanitize-html";
 import { IconSlack } from "@humansignal/icons";
 import { cn } from "../../utils/bem";
@@ -21,6 +22,7 @@ export const ErrorWrapper = ({
   possum = false,
   minimal = false,
 }) => {
+  const { t } = useTranslation();
   const preparedStackTrace = useMemo(() => {
     return (stacktrace ?? "").trim();
   }, [stacktrace]);
@@ -98,7 +100,7 @@ export const ErrorWrapper = ({
               icon={<IconSlack />}
               href={SLACK_INVITE_URL}
             >
-              Ask on Slack
+              {t("error.askOnSlack", { defaultValue: "Ask on Slack" })}
             </Button>
 
             <Space size="small">
@@ -107,19 +109,21 @@ export const ErrorWrapper = ({
                   disabled={copied}
                   onClick={copyStacktrace}
                   className="w-[100px]"
-                  aria-label="Copy error stacktrace"
+                  aria-label={t("error.copyStacktraceAria", { defaultValue: "Copy error stacktrace" })}
                 >
-                  {copied ? "Copied" : "Copy Stacktrace"}
+                  {copied
+                    ? t("error.copied", { defaultValue: "Copied" })
+                    : t("error.copyStacktrace", { defaultValue: "Copy Stacktrace" })}
                 </Button>
               )}
               {onGoBack && (
-                <Button onClick={onGoBack} aria-label="Go back">
-                  Go Back
+                <Button onClick={onGoBack} aria-label={t("error.goBackAria", { defaultValue: "Go back" })}>
+                  {t("error.goBack", { defaultValue: "Go Back" })}
                 </Button>
               )}
               {onReload && (
-                <Button onClick={onReload} aria-label="Reload page">
-                  Reload
+                <Button onClick={onReload} aria-label={t("error.reloadAria", { defaultValue: "Reload page" })}>
+                  {t("error.reload", { defaultValue: "Reload" })}
                 </Button>
               )}
             </Space>

@@ -19,6 +19,7 @@ import { type FC, memo, type MouseEvent, useCallback, useContext, useEffect, use
 import { WithHotkey } from "../../common/Hotkey/WithHotkey";
 import { Hotkey, type HotkeyList } from "../../core/Hotkey";
 import { cn } from "../../utils/bem";
+import { useEditorT } from "../../utils/i18n";
 import { isDefined } from "../../utils/utilities";
 import { TimelineContext } from "./Context";
 import "./Controls.scss";
@@ -75,6 +76,7 @@ export const Controls: FC<TimelineControlsProps> = memo(
     mediaType,
     ...props
   }) => {
+    const t = useEditorT();
     const { settings } = useContext(TimelineContext);
     const [altControlsMode, setAltControlsMode] = useState(false);
     const [configModal, setConfigModal] = useState(false);
@@ -318,12 +320,18 @@ export const Controls: FC<TimelineControlsProps> = memo(
           </Space>
           <Space className={cn("timeline-controls").elem("group").toClassName()} collapsed>
             {!disableFrames && allowViewCollapse && (
-              <ControlButton tooltip="Toggle Timeline" onClick={() => onToggleCollapsed?.(!collapsed)}>
+              <ControlButton
+                tooltip={t("editor.toggleTimeline", { defaultValue: "Toggle Timeline" })}
+                onClick={() => onToggleCollapsed?.(!collapsed)}
+              >
                 {collapsed ? <IconExpand /> : <IconCollapse />}
               </ControlButton>
             )}
             {allowFullscreen && (
-              <ControlButton tooltip="Fullscreen" onClick={() => onFullScreenToggle?.(false)}>
+              <ControlButton
+                tooltip={t("editor.fullscreen", { defaultValue: "Fullscreen" })}
+                onClick={() => onFullScreenToggle?.(false)}
+              >
                 {fullscreen ? <IconFullscreenExit /> : <IconFullscreen />}
               </ControlButton>
             )}

@@ -2,6 +2,7 @@ import React from "react";
 import { IconEdit, IconTrashAlt, IconCheck } from "@humansignal/icons";
 import { Button, Tooltip, Typography } from "@humansignal/ui";
 import throttle from "lodash/throttle";
+import { editorT } from "../../utils/i18n";
 
 // used for correct auto-height calculation
 const BORDER_WIDTH = 1;
@@ -150,7 +151,7 @@ export class HtxTextBox extends React.Component {
       <div className="grow p-0 relative">
         {rows > 1 ? <textarea {...inputProps} /> : <input {...inputProps} />}
         {!onlyEdit && (
-          <Tooltip title="Save: [shift+enter]">
+          <Tooltip title={editorT("editor.saveWithShortcut", { defaultValue: "Save: [shift+enter]" })}>
             <Button
               type="text"
               variant="neutral"
@@ -159,7 +160,7 @@ export class HtxTextBox extends React.Component {
               className="absolute right-0 mr-4"
               style={{ bottom: "1px" }}
               icon={<IconCheck />}
-              aria-label="Save"
+              aria-label={editorT("editor.save", { defaultValue: "Save" })}
               onClick={this.save}
             />
           </Tooltip>
@@ -205,10 +206,10 @@ export class HtxTextBox extends React.Component {
               variant="neutral"
               look="outlined"
               size="small"
-              tooltip="Edit"
+              tooltip={editorT("editor.edit", { defaultValue: "Edit" })}
               tooltipTheme="Dark"
               leading={<IconEdit />}
-              aria-label="Edit Region"
+              aria-label={editorT("editor.editRegion", { defaultValue: "Edit Region" })}
               onClick={this.startEditing}
             />
           )}
@@ -218,10 +219,10 @@ export class HtxTextBox extends React.Component {
               variant="negative"
               look="outlined"
               size="small"
-              tooltip="Delete"
+              tooltip={editorT("editor.delete", { defaultValue: "Delete" })}
               tooltipTheme="Dark"
               leading={<IconTrashAlt />}
-              aria-label="Delete Region"
+              aria-label={editorT("editor.deleteRegion", { defaultValue: "Delete Region" })}
               onClick={onDelete}
             />
           )}

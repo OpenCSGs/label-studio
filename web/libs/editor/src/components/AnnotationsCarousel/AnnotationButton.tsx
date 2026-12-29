@@ -69,6 +69,7 @@ const injector = inject(({ store }) => {
 
 export const AnnotationButton = observer(
   ({ entity, capabilities, annotationStore, onAnnotationChange }: AnnotationButtonInterface) => {
+    const t = useEditorT();
     const iconSize = 32;
     const isPrediction = entity.type === "prediction";
     const username = userDisplayName(
@@ -337,21 +338,21 @@ export const AnnotationButton = observer(
           {!isPrediction && (
             <div className={cn("annotation-button").elem("icons").toClassName()}>
               {entity.draftId > 0 && (
-                <Tooltip title="Draft">
+                <Tooltip title={t("annotation.draft", { defaultValue: "Draft" })}>
                   <div className={cn("annotation-button").elem("icon").mod({ draft: true }).toClassName()}>
                     <IconDraftCreated2 color="#617ADA" />
                   </div>
                 </Tooltip>
               )}
               {entity.skipped && (
-                <Tooltip title="Skipped">
+                <Tooltip title={t("annotation.skipped", { defaultValue: "Skipped" })}>
                   <div className={cn("annotation-button").elem("icon").mod({ skipped: true }).toClassName()}>
                     <IconAnnotationSkipped2 color="#DD0000" />
                   </div>
                 </Tooltip>
               )}
               {isGroundTruth && (
-                <Tooltip title="Ground-truth">
+                <Tooltip title={t("annotation.groundTruth", { defaultValue: "Ground-truth" })}>
                   <div className={cn("annotation-button").elem("icon").mod({ groundTruth: true }).toClassName()}>
                     <IconAnnotationGroundTruth />
                   </div>

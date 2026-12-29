@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { ff } from "@humansignal/core";
 import { usePersistentState } from "@humansignal/core/lib/hooks/usePersistentState";
 import type { MSTAnnotation, MSTStore } from "../../stores/types";
+import { useEditorT } from "../../utils/i18n";
 import TaskSummary from "../TaskSummary/TaskSummary";
 import Grid from "./Grid";
 
@@ -22,14 +23,23 @@ const Tab = ({ title, active, onSelect }: { title: string; active: boolean; onSe
 };
 
 export const ViewAll = ({ store: annotationStore, annotations, root }: Props) => {
+  const t = useEditorT();
   const [tab, setTab] = usePersistentState<"summary" | "compare">("view-all-tab", "summary");
 
   if (annotationStore.store.hasInterface("annotations:summary") && ff.isActive(ff.FF_SUMMARY)) {
     return (
       <div>
         <div className={styles.tabs}>
-          <Tab title="Summary" active={tab === "summary"} onSelect={() => setTab("summary")} />
-          <Tab title="Compare" active={tab === "compare"} onSelect={() => setTab("compare")} />
+          <Tab
+            title={t("editor.summary", { defaultValue: "Summary" })}
+            active={tab === "summary"}
+            onSelect={() => setTab("summary")}
+          />
+          <Tab
+            title={t("editor.compare", { defaultValue: "Compare" })}
+            active={tab === "compare"}
+            onSelect={() => setTab("compare")}
+          />
         </div>
         {tab === "summary" && (
           <div>

@@ -1,7 +1,10 @@
 /* global Sentry */
 
+import { ConfigProvider as AntdConfigProvider } from "antd";
+import zhCN from "antd/lib/locale/zh_CN";
 import { createBrowserHistory } from "history";
 import { render } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { Router } from "react-router-dom";
 import { LEAVE_BLOCKER_KEY, leaveBlockerCallback } from "../components/LeaveBlocker/LeaveBlocker";
 import { initSentry } from "../config/Sentry";
@@ -67,31 +70,38 @@ window.onerror = function (message, source, lineno, colno, error) {
 };
 
 const App = ({ content }) => {
+  const { i18n } = useTranslation();
+  const isChinese = String(i18n?.resolvedLanguage || i18n?.language || "")
+    .toLowerCase()
+    .startsWith("zh");
+
   return (
-    <ErrorBoundary>
-      <Router history={browserHistory}>
-        <MultiProvider
-          providers={[
-            <QueryClientProvider client={queryClient} key="query" />,
-            <JotaiProvider key="jotai" store={JotaiStore} />,
-            <AuthProvider key="auth" />,
-            <AppStoreProvider key="app-store" />,
-            <ToastProvider key="toast" />,
-            <ApiProvider key="api" />,
-            <ConfigProvider key="config" />,
-            <RoutesProvider key="rotes" />,
-            <ProjectProvider key="project" />,
-            ff.isActive(ff.FF_PRODUCT_TOUR) && <TourProvider useAPI={useAPI} />,
-          ].filter(Boolean)}
-        >
-          <AsyncPage>
-            <DraftGuard />
-            <RootPage content={content} />
-            <ToastViewport />
-          </AsyncPage>
-        </MultiProvider>
-      </Router>
-    </ErrorBoundary>
+    <AntdConfigProvider locale={isChinese ? zhCN : undefined}>
+      <ErrorBoundary>
+        <Router history={browserHistory}>
+          <MultiProvider
+            providers={[
+              <QueryClientProvider client={queryClient} key="query" />,
+              <JotaiProvider key="jotai" store={JotaiStore} />,
+              <AuthProvider key="auth" />,
+              <AppStoreProvider key="app-store" />,
+              <ToastProvider key="toast" />,
+              <ApiProvider key="api" />,
+              <ConfigProvider key="config" />,
+              <RoutesProvider key="rotes" />,
+              <ProjectProvider key="project" />,
+              ff.isActive(ff.FF_PRODUCT_TOUR) && <TourProvider useAPI={useAPI} />,
+            ].filter(Boolean)}
+          >
+            <AsyncPage>
+              <DraftGuard />
+              <RootPage content={content} />
+              <ToastViewport />
+            </AsyncPage>
+          </MultiProvider>
+        </Router>
+      </ErrorBoundary>
+    </AntdConfigProvider>
   );
 };
 

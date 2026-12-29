@@ -8,11 +8,17 @@ import { useState, useEffect } from "react";
 
 declare global {
   interface Window {
-    __LABELSTUDIO_I18N__?: { t: (key: string) => string; on?: (e: string, cb: () => void) => void; off?: (e: string, cb: () => void) => void };
+    __LABELSTUDIO_I18N__?: {
+      t: (key: string) => string;
+      on?: (e: string, cb: () => void) => void;
+      off?: (e: string, cb: () => void) => void;
+      language?: string;
+      resolvedLanguage?: string;
+    };
   }
 }
 
-export const useEditorT = (): ((key: string) => string) => {
+export const useEditorLanguage = (): string => {
   const [, forceUpdate] = useState(0);
   const appI18n = typeof window !== "undefined" ? window.__LABELSTUDIO_I18N__ : undefined;
 
@@ -26,9 +32,28 @@ export const useEditorT = (): ((key: string) => string) => {
     }
   }, [appI18n]);
 
-  return appI18n?.t
-    ? (key: string, options?: Record<string, unknown>) => (appI18n!.t as any)(key, options)
-    : (key: string) => key;
+  return appI18n?.resolvedLanguage || appI18n?.language || "";
+};
+
+export const useEditorT = (): ((key: string, options?: Record<string, unknown>) => string) => {
+  const [, forceUpdate] = useState(0);
+  const appI18n = typeof window !== "undefined" ? window.__LABELSTUDIO_I18N__ : undefined;
+
+  useEffect(() => {
+    if (appI18n?.on) {
+      const handler = () => forceUpdate((n) => n + 1);
+      appI18n.on("languageChanged", handler);
+      return () => {
+        appI18n.off?.("languageChanged", handler);
+      };
+    }
+  }, [appI18n]);
+
+  return (key: string, options?: Record<string, unknown>) => {
+    if (appI18n?.t) return (appI18n.t as any)(key, options);
+    if (options && typeof options.defaultValue === "string") return options.defaultValue;
+    return key;
+  };
 };
 
 /**
