@@ -1,5 +1,5 @@
 import { format, isMatch, isValid } from "date-fns";
-import { zhCN } from "date-fns/locale";
+import zhCN from "date-fns/locale/zh-CN";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { default as DP } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
