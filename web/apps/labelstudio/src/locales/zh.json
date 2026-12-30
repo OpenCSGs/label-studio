@@ -2061,9 +2061,6 @@
   "Watch the video:": "观看视频：",
   "Why?": "为什么？",
   "Your answer:": "你的答案：",
-  "heidiTips": {
-    "dismissTooltip": "不再显示"
-  },
   "error": {
     "askOnSlack": "在 Slack 上提问",
     "copyStacktraceAria": "复制错误堆栈",

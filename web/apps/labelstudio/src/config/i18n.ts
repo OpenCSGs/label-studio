@@ -38,6 +38,8 @@ i18n
     },
     lng: language,
     fallbackLng: "en",
+    // Template titles/headers may contain ":" (e.g. "Q1:"); treat it as part of the key.
+    nsSeparator: false,
     returnEmptyString: false,
     returnNull: false,
     interpolation: {

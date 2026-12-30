@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
-import { enUS } from "date-fns/locale/en-US";
-import { zhCN } from "date-fns/locale/zh-CN";
+import enUS from "date-fns/locale/en-US";
+import zhCN from "date-fns/locale/zh-CN";
 
 /**
  * Matches Label Studio app language (see web/apps/labelstudio/src/config/i18n.ts).
